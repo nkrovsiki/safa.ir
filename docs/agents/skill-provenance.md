@@ -1,8 +1,9 @@
 # Local skill provenance
 
-These nine project skills have supplemental records. The tables record local
-evidence captured on 2026-12-04. Upstream revisions and authenticity are
-unverified. Package versions and self-reported skill versions are labeled.
+These nine project skills have supplemental records. The initial evidence was
+captured on 2026-12-04. The tables list current installed folder hashes.
+Upstream revisions and authenticity are unverified. Package versions and
+self-reported skill versions are labeled.
 
 The [root lockfile](../../skills-lock.json) holds the active installation
 records. The [archive lockfile](../../.agents/skill-archive/skills-lock.json)
@@ -13,11 +14,25 @@ holds the original records for `implement` and `strategic-compact`. See the
 
 | Skill | Locally verified evidence | Installed folder SHA-256 |
 |---|---|---|
-| `brand` | `SKILL.md` declares ClaudeKit `1.0.0` | `b0b3a18a491d327e5655f069f0fdf85c3b60f8929e9ae98d5c03c69ed8bd8ade` |
-| `design-system` | `SKILL.md` declares ClaudeKit `1.0.0` | `c30f4f976ec8caed7dd0074c7012b5f5e36cfd2c0a576fb04e7c10802305b86a` |
+| `brand` | `SKILL.md` declares ClaudeKit `1.0.0`. Locally modified. | `8279b3cf7bc688bbea0f4f6bb001883bf4d25c91eb6939e59149af5fb06355c1` |
+| `design-system` | `SKILL.md` declares ClaudeKit `1.0.0`. Locally modified. | `a4494d2488d4c14aa145d1abffed3fed5b4585134d120eb0386d28bd53374a55` |
 | `impeccable` | Skill `4.13.2`. Cached npm metadata identifies `pbakaus/impeccable` `4.13.2`. The locally cached Windows x64 engine `0.1.36` matches the skill's checksum manifest. | `f73d98c88105cd9aa4e99477528cd8c04b03b8796aebd9a0dd58c4761bb99f2f` |
 | `playwright-cli` | The installed Microsoft `@playwright/cli` is `0.1.25`. The project skill file has no recorded revision. | `54c3f1e47b2566ecc3a2c1515823f77f4609edfe8029351924311dafc0d2ba66` |
 | `ui-ux-pro-max` | Local skill, Python search code, and `data/data-provenance.json` present. No local skill release or upstream revision receipt was found. | `a05da3ecc3f0388191425ae07bf4c796e5d500666b006954cb65f44f17f04622` |
+
+### Local changes on 2026-12-05
+
+- `brand` had installed folder SHA-256
+  `b0b3a18a491d327e5655f069f0fdf85c3b60f8929e9ae98d5c03c69ed8bd8ade`.
+  `SKILL.md`, `references/update.md`, and `references/approval-checklist.md`
+  use the project skill paths and describe the sync inputs and output.
+  `scripts/sync-brand-to-tokens.cjs` resolves the sibling generator from its
+  script directory and returns a failure when synchronization cannot complete.
+- `design-system` had installed folder SHA-256
+  `c30f4f976ec8caed7dd0074c7012b5f5e36cfd2c0a576fb04e7c10802305b86a`.
+  `SKILL.md` links to its standalone Tailwind reference and removes the
+  archived skill dependency. `scripts/embed-tokens.cjs` stops searching when
+  the parent directory equals the current directory.
 
 ## Archived skills
 

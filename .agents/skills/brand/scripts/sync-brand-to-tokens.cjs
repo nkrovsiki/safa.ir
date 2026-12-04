@@ -17,7 +17,7 @@ const { execFileSync } = require('child_process');
 const BRAND_GUIDELINES = 'docs/brand-guidelines.md';
 const DESIGN_TOKENS_JSON = 'assets/design-tokens.json';
 const DESIGN_TOKENS_CSS = 'assets/design-tokens.css';
-const GENERATE_TOKENS_SCRIPT = '.claude/skills/design-system/scripts/generate-tokens.cjs';
+const GENERATE_TOKENS_SCRIPT = path.resolve(__dirname, '../../design-system/scripts/generate-tokens.cjs');
 
 /**
  * Extract color info from brand guidelines markdown
@@ -195,8 +195,7 @@ function main() {
   // Read brand guidelines
   const guidelinesPath = path.resolve(process.cwd(), BRAND_GUIDELINES);
   if (!fs.existsSync(guidelinesPath)) {
-    console.error(`❌ Brand guidelines not found: ${guidelinesPath}`);
-    process.exit(1);
+    throw new Error(`Brand guidelines not found at ${guidelinesPath}. Provide the project's ${BRAND_GUIDELINES} and retry.`);
   }
   const guidelinesContent = fs.readFileSync(guidelinesPath, 'utf-8');
 
@@ -211,7 +210,11 @@ function main() {
   const tokensPath = path.resolve(process.cwd(), DESIGN_TOKENS_JSON);
   let tokens = {};
   if (fs.existsSync(tokensPath)) {
-    tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf-8'));
+    try {
+      tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf-8'));
+    } catch (error) {
+      throw new Error(`Could not read token JSON at ${tokensPath}: ${error.message}`);
+    }
   }
 
   // Update tokens
@@ -224,25 +227,30 @@ function main() {
     return;
   }
 
+  if (!fs.existsSync(GENERATE_TOKENS_SCRIPT)) {
+    throw new Error(`Design System token generator not found at ${GENERATE_TOKENS_SCRIPT}. Verify the sibling design-system skill contains scripts/generate-tokens.cjs and retry.`);
+  }
+
   // Write updated tokens
   fs.writeFileSync(tokensPath, JSON.stringify(tokens, null, 2));
   console.log(`✅ Updated: ${DESIGN_TOKENS_JSON}`);
 
   // Regenerate CSS
-  const generateScript = path.resolve(process.cwd(), GENERATE_TOKENS_SCRIPT);
-  if (fs.existsSync(generateScript)) {
-    try {
-      execFileSync('node', [generateScript, '--config', DESIGN_TOKENS_JSON, '-o', DESIGN_TOKENS_CSS], {
-        cwd: process.cwd(),
-        stdio: 'inherit'
-      });
-      console.log(`✅ Regenerated: ${DESIGN_TOKENS_CSS}`);
-    } catch (e) {
-      console.error('⚠️  Failed to regenerate CSS:', e.message);
-    }
+  try {
+    execFileSync(process.execPath, [GENERATE_TOKENS_SCRIPT, '--config', DESIGN_TOKENS_JSON, '-o', DESIGN_TOKENS_CSS], {
+      stdio: 'inherit'
+    });
+  } catch (error) {
+    throw new Error(`Failed to regenerate ${DESIGN_TOKENS_CSS}: ${error.message}. ${DESIGN_TOKENS_JSON} was updated. Fix the reported error and retry.`);
   }
+  console.log(`✅ Regenerated: ${DESIGN_TOKENS_CSS}`);
 
   console.log('\n✨ Brand sync complete!');
 }
 
-main();
+try {
+  main();
+} catch (error) {
+  console.error(`❌ Brand sync failed: ${error.message}`);
+  process.exitCode = 1;
+}

@@ -11,7 +11,6 @@
     ".scratch": true,
     "audit-report.txt": true,
     "safa-ir-environment-audit.txt": true,
-    "skills-lock.json": true,
-    "tatus --short": true
+    "skills-lock.json": true
   }
 }
