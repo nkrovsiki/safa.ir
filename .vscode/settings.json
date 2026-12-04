@@ -1,0 +1,17 @@
+{
+  "files.exclude": {
+    "**/node_modules": true,
+    "dist": true,
+    "coverage": true,
+    "graphify-out": true,
+    ".playwright": true,
+    ".playwright-cli": true,
+    "playwright-report": true,
+    "test-results": true,
+    ".scratch": true,
+    "audit-report.txt": true,
+    "safa-ir-environment-audit.txt": true,
+    "skills-lock.json": true,
+    "tatus --short": true
+  }
+}
