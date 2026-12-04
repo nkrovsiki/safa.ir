@@ -1,0 +1,36 @@
+/node_modules/
+/dist/
+/coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc.local
+*.key
+*.pem
+*.p12
+*.pfx
+/auth.json
+/.codex/*
+!/.codex/config.toml
+/.impeccable/config.local.json
+/.impeccable/questions/
+/.impeccable/mocks/
+/.impeccable/review/
+
+# Private browser data and verification output
+/.playwright/
+/.playwright-cli/
+/playwright-report/
+/test-results/
+.auth/
+*.har
+/storage-state*.json
+
+# Local work and generated reports
+/.scratch/
+/graphify-out/
+/safa-ir-environment-audit.txt
+/audit-report.txt
