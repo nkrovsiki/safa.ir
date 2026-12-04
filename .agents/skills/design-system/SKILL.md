@@ -100,9 +100,11 @@ node scripts/validate-tokens.cjs --dir src/
 ## Integration
 
 **With brand:** Extract primitives from brand colors/typography
-**With ui-styling:** Component tokens → Tailwind config
 
-**Skill Dependencies:** brand, ui-styling
+For projects that use Tailwind, map component tokens using the
+[Tailwind integration guide](references/tailwind-integration.md).
+
+**Skill Dependencies:** brand
 **Primary Agents:** ui-ux-designer, frontend-developer
 
 ## Slide System

@@ -4,10 +4,14 @@ Update brand colors, typography, and style - automatically syncs to all design s
 
 ## Overview
 
-This command systematically updates:
-1. `docs/brand-guidelines.md` - Human-readable brand doc
-2. `assets/design-tokens.json` - Token source of truth
-3. `assets/design-tokens.css` - Generated CSS variables
+Run the commands from the project root, which supplies the project files.
+
+- `docs/brand-guidelines.md` is the required, project-owned brand source.
+- `assets/design-tokens.json` is the project-owned token input. Supply an
+  existing token configuration to retain semantic, component, and other
+  project tokens. Sync updates this file in place. If the `assets` directory
+  exists and the JSON does not, sync initializes the JSON with brand colors.
+- `assets/design-tokens.css` is generated from the updated token JSON.
 
 ## Workflow
 
@@ -44,24 +48,23 @@ Edit `docs/brand-guidelines.md`:
 
 ### Step 3: Sync to Design Tokens
 
-Run the sync script:
+Run the sync script. Add `--dry-run` to preview the token changes without writing files.
 ```bash
-node .claude/skills/brand/scripts/sync-brand-to-tokens.cjs
+node .agents/skills/brand/scripts/sync-brand-to-tokens.cjs
 ```
 
-This will:
-- Update `assets/design-tokens.json` with new color names and values
-- Regenerate `assets/design-tokens.css` with correct CSS variables
+The sync script uses the generator from the sibling Design System skill.
+If CSS generation fails after the JSON update, fix the reported error and rerun sync.
 
 ### Step 4: Verify Sync
 
 Confirm all files are updated:
 ```bash
 # Check brand context extraction
-node .claude/skills/brand/scripts/inject-brand-context.cjs --json | head -30
+node .agents/skills/brand/scripts/inject-brand-context.cjs --json
 
 # Check CSS variables
-grep "primary" assets/design-tokens.css | head -5
+rg -- 'primary' assets/design-tokens.css
 ```
 
 ### Step 5: Report

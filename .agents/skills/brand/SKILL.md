@@ -22,37 +22,29 @@ Brand identity, voice, messaging, asset management, and consistency frameworks.
 
 ## Quick Start
 
+Run these commands from the project root.
+
 **Inject brand context into prompts:**
 ```bash
-node scripts/inject-brand-context.cjs
-node scripts/inject-brand-context.cjs --json
+node .agents/skills/brand/scripts/inject-brand-context.cjs
+node .agents/skills/brand/scripts/inject-brand-context.cjs --json
 ```
 
 **Validate an asset:**
 ```bash
-node scripts/validate-asset.cjs <asset-path>
+node .agents/skills/brand/scripts/validate-asset.cjs <asset-path>
 ```
 
 **Extract/compare colors:**
 ```bash
-node scripts/extract-colors.cjs --palette
-node scripts/extract-colors.cjs <image-path>
+node .agents/skills/brand/scripts/extract-colors.cjs --palette
+node .agents/skills/brand/scripts/extract-colors.cjs <image-path>
 ```
 
 ## Brand Sync Workflow
 
-```bash
-# 1. Edit docs/brand-guidelines.md (or use /brand update)
-# 2. Sync to design tokens
-node scripts/sync-brand-to-tokens.cjs
-# 3. Verify
-node scripts/inject-brand-context.cjs --json | head -20
-```
-
-**Files synced:**
-- `docs/brand-guidelines.md` → Source of truth
-- `assets/design-tokens.json` → Token definitions
-- `assets/design-tokens.css` → CSS variables
+Use the [update workflow](references/update.md) to check the project inputs,
+sync the brand colors to the token JSON, and verify the generated CSS.
 
 ## Subcommands
 
