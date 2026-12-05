@@ -1,0 +1,238 @@
+.admin-layout {
+  min-block-size: 100svh;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+  background: var(--ivory);
+}
+
+.admin-header,
+.admin-main {
+  max-inline-size: 76rem;
+  margin-inline: auto;
+}
+
+.admin-header {
+  min-block-size: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.admin-brand {
+  min-block-size: 3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.admin-brand span {
+  font: 1.3rem Georgia, serif;
+  color: var(--navy-deep);
+}
+
+.admin-store-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--bronze);
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.admin-store-link:hover { color: var(--navy); }
+
+.admin-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 2.5rem 3.25rem;
+}
+
+.admin-content {
+  inline-size: min(100%, 25rem);
+  min-inline-size: 0;
+  align-self: center;
+  justify-self: center;
+}
+
+html[data-admin-suspended] .admin-content[data-protected] { visibility: hidden; }
+
+.admin-content h1 {
+  color: var(--navy-deep);
+  font-size: 2.6rem;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.admin-intro {
+  margin-block: .5rem 1.75rem;
+  color: var(--muted);
+}
+
+.admin-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-field {
+  display: grid;
+  gap: .35rem;
+  font-weight: 600;
+}
+
+.admin-field input {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 3.25rem;
+  padding: .55rem .85rem;
+  border: 1px solid var(--line-on-dark);
+  border-radius: .22rem;
+  background: #fffdfa;
+  color: var(--navy);
+  font: 400 1rem/1.55 var(--font-body);
+}
+
+.admin-field input:hover { border-color: var(--navy); }
+.admin-field input[aria-invalid='true'] { border-color: #8b2926; }
+.admin-field input[readonly] { background: var(--sand); }
+
+.admin-password { position: relative; }
+.admin-password input { padding-inline-start: 6rem; }
+
+.admin-password-toggle {
+  position: absolute;
+  inset-block-start: .25rem;
+  inset-inline-end: .25rem;
+  min-inline-size: 4.6rem;
+  min-block-size: 2.75rem;
+  padding-inline: .45rem;
+  border: 0;
+  border-radius: .18rem;
+  background: transparent;
+  color: var(--bronze);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-password-toggle:hover { background: var(--sand); }
+.admin-password-toggle:focus-visible { outline-offset: -2px; }
+
+.admin-remember {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  inline-size: fit-content;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+}
+
+.admin-remember input {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+  margin: 0;
+  accent-color: var(--navy);
+}
+
+.admin-primary,
+.admin-secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-block-size: 3.25rem;
+  padding: .5rem 1.35rem;
+  border: 1px solid var(--navy);
+  border-radius: .22rem;
+  font: 600 1rem/1.55 var(--font-body);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.admin-primary {
+  inline-size: 100%;
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.admin-primary:hover { background: #253550; }
+
+.admin-secondary {
+  margin-block-start: 1rem;
+  background: transparent;
+  color: var(--navy);
+}
+
+.admin-secondary:hover { background: var(--sand); }
+
+.admin-layout button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.admin-error,
+.admin-notice {
+  padding: .7rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: .22rem;
+  color: #8b2926;
+  background: #fbefea;
+  font-size: .9rem;
+}
+
+.admin-notice {
+  margin-block-end: 1rem;
+  background: var(--sand);
+  color: var(--bronze);
+}
+
+.admin-content > .admin-error { margin-block-start: 1rem; }
+
+.admin-account {
+  display: grid;
+  gap: .3rem;
+  margin: 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.admin-account dt { color: var(--muted); font-size: .875rem; }
+.admin-account dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.admin-loading span { display: block; inline-size: 3rem; block-size: 2px; margin-block-start: .5rem; background: var(--bronze); }
+.admin-art { display: none; }
+
+.admin-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 55rem) {
+  .admin-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+    gap: clamp(2.25rem, 5vw, 5rem);
+    align-items: stretch;
+    min-block-size: min(48rem, calc(100svh - 5rem));
+    padding-block: 2rem;
+  }
+
+  .admin-art {
+    display: grid;
+    padding: 1.1rem;
+    min-block-size: 33rem;
+    background: var(--navy-deep);
+  }
+
+  .admin-art::before {
+    content: '';
+    border: 1px solid var(--gold);
+    background: var(--navy) url('/media/tabriz-bazaar.webp') center 53% / cover no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-layout button { transition: none; }
+}

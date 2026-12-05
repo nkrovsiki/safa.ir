@@ -1,17 +1,16 @@
-import { fileURLToPath } from 'node:url'
-import express from 'express'
+import { createApp } from './app.js'
+import { defaultHost, readAdminEnvironment } from './auth/config.js'
 
-const app = express()
-const host = process.env.HOST ?? '127.0.0.1'
+const host = process.env.HOST ?? defaultHost
 const port = Number(process.env.PORT ?? 3000)
-const dist = fileURLToPath(new URL('../../dist/', import.meta.url))
-
-app.get('/api/health', (_request, response) => {
-  response.json({ status: 'ok' })
+const app = createApp({
+  ...await readAdminEnvironment(process.env),
+  host,
+  viteProxy: process.argv.includes('--vite-proxy'),
 })
 
-app.use(express.static(dist))
-
-app.listen(port, host, () => {
+const server = app.listen({ port, host }, () => {
   console.log(`safa.ir server running at http://${host}:${port}`)
 })
+server.headersTimeout = 15_000
+server.requestTimeout = 20_000
